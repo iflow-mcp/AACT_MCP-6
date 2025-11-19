@@ -21,7 +21,9 @@ class AACTDatabase:
         self.password = os.environ["DB_PASSWORD"]
         self.host = "aact-db.ctti-clinicaltrials.org"
         self.database = "aact"
-        self._test_connection()
+        self.test_mode = os.environ.get("TEST_MODE", "false").lower() == "true"
+        if not self.test_mode:
+            self._test_connection()
         logger.info("AACT database initialization complete")
 
     def _test_connection(self):
